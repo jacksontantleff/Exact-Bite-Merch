@@ -5,23 +5,24 @@ import { defaultSize, formatPrice, getColor, products, type ProductId } from '..
 import { useBag } from '../store/bag'
 import { useCatalog } from '../store/catalog'
 
-export function Capsule({ onSelect }: { onSelect: (id: ProductId) => void }) {
+export function Capsule({ onOpen }: { onOpen: (id: ProductId, colorId: string) => void }) {
   return (
     <section className="capsule" id="capsule">
-      <div className="section-head">
+      <div className="section-head capsule-head">
         <p>Capsule 01</p>
-        <h2>Four pieces. One uniform.</h2>
+        <h2>The Collection</h2>
+        <span>Four pieces. Heavyweight cloth. Exact Bite on every one.</span>
       </div>
       <div className="capsule-grid">
         {products.map((product) => (
-          <CapsuleCard key={product.id} productId={product.id} onSelect={onSelect} />
+          <CapsuleCard key={product.id} productId={product.id} onOpen={onOpen} />
         ))}
       </div>
     </section>
   )
 }
 
-function CapsuleCard({ productId, onSelect }: { productId: ProductId; onSelect: (id: ProductId) => void }) {
+function CapsuleCard({ productId, onOpen }: { productId: ProductId; onOpen: (id: ProductId, colorId: string) => void }) {
   const product = products.find((item) => item.id === productId) ?? products[0]
   const { addItem } = useBag()
   const catalog = useCatalog()
@@ -35,34 +36,40 @@ function CapsuleCard({ productId, onSelect }: { productId: ProductId; onSelect: 
       <button
         className="capsule-photo"
         type="button"
-        onClick={() => {
-          onSelect(product.id)
-          document.getElementById('studio')?.scrollIntoView({ behavior: 'smooth' })
-        }}
+        onClick={() => onOpen(product.id, color.id)}
+        aria-label={`View ${product.name} details`}
       >
-        <img src={color.image} alt={product.name} />
+        <img src={color.image} alt={`${product.name} in ${color.name} with the Exact Bite mark`} />
+        <span className="capsule-view">View details</span>
       </button>
-      <div>
-        <strong>{product.name}</strong>
-        <span>{formatPrice(catalog.priceFor(product.id))}</span>
-        <div className="swatches" aria-label={`${product.name} color`}>
-          {product.colors.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className={item.id === color.id ? 'is-active' : ''}
-              style={{ background: item.hex }}
-              aria-label={item.name}
-              onClick={() => setColorId(item.id)}
-            />
-          ))}
+      <div className="capsule-info">
+        <div className="capsule-title">
+          <strong>{product.name}</strong>
+          <span>{formatPrice(catalog.priceFor(product.id))}</span>
         </div>
-        <div className={`size-row ${product.sizes.length === 1 ? 'is-os' : ''}`}>
+        <div className="capsule-color-row">
+          <div className="swatches" aria-label={`${product.name} color`}>
+            {product.colors.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className={item.id === color.id ? 'is-active' : ''}
+                style={{ background: item.hex }}
+                aria-label={item.name}
+                aria-pressed={item.id === color.id}
+                onClick={() => setColorId(item.id)}
+              />
+            ))}
+          </div>
+          <span className="capsule-color-name">{color.name}</span>
+        </div>
+        <div className={`size-row ${product.sizes.length === 1 ? 'is-os' : ''}`} aria-label={`${product.name} size`}>
           {product.sizes.map((item) => (
             <button
               key={item}
               type="button"
               className={size === item ? 'is-active' : ''}
+              aria-pressed={size === item}
               onClick={() => setSize(item)}
             >
               {item}

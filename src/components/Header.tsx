@@ -1,9 +1,8 @@
 import { useBag } from '../store/bag'
 
 const links = [
-  { href: '/#look', label: 'Try the Look' },
-  { href: '/#capsule', label: 'Capsule 01' },
-  { href: '/#studio', label: '3D Studio' },
+  { href: '/#capsule', label: 'Shop' },
+  { href: '/#look', label: 'The Full Look' },
   { href: '/#specs', label: 'Specs' },
 ]
 

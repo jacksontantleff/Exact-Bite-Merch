@@ -11,7 +11,7 @@ export function Capsule({ onOpen }: { onOpen: (id: ProductId, colorId: string) =
       <div className="section-head capsule-head">
         <p>Capsule 01</p>
         <h2>The Collection</h2>
-        <span>Four pieces. Heavyweight cloth. Exact Bite on every one.</span>
+        <span>Five embroidered pieces. Heavyweight blanks. Direct-stitched Exact Bite mark on every one.</span>
       </div>
       <div className="capsule-grid">
         {products.map((product) => (
@@ -39,10 +39,17 @@ function CapsuleCard({ productId, onOpen }: { productId: ProductId; onOpen: (id:
         onClick={() => onOpen(product.id, color.id)}
         aria-label={`View ${product.name} details`}
       >
-        <img src={color.image} alt={`${product.name} in ${color.name} with the Exact Bite mark`} />
+        <img src={color.image} alt={`${product.name} in ${color.name} with embroidered Exact Bite mark`} />
         <span className="capsule-view">View details</span>
       </button>
       <div className="capsule-info">
+        <div className="capsule-badges" aria-label="Product specifications">
+          {product.badges.map((badge) => (
+            <span className="capsule-badge" key={badge}>
+              {badge}
+            </span>
+          ))}
+        </div>
         <div className="capsule-title">
           <strong>{product.name}</strong>
           <span>{formatPrice(catalog.priceFor(product.id))}</span>
@@ -68,8 +75,8 @@ function CapsuleCard({ productId, onOpen }: { productId: ProductId; onOpen: (id:
             <button
               key={item}
               type="button"
-              className={size === item ? 'is-active' : ''}
-              aria-pressed={size === item}
+              className={item === size ? 'is-active' : ''}
+              aria-pressed={item === size}
               onClick={() => setSize(item)}
             >
               {item}
@@ -82,7 +89,7 @@ function CapsuleCard({ productId, onOpen }: { productId: ProductId; onOpen: (id:
           disabled={soldOut}
           onClick={() => addItem(product.id, color.id, size)}
         >
-          {soldOut ? 'Sold out' : 'Add to bag'}
+          {soldOut ? 'Sold out' : `Add to bag — ${formatPrice(catalog.priceFor(product.id))}`}
         </button>
       </div>
     </article>

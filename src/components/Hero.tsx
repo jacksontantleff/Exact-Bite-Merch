@@ -1,22 +1,24 @@
 import { getColor, getProduct } from '../data/catalog'
 
 export function Hero() {
-  const hoodie = getColor(getProduct('hoodie'), 'ivy')
+  const hoodie = getColor(getProduct('hoodie'), 'forest')
   return (
     <section className="hero" id="hero">
       <div className="hero-copy">
-        <p className="hero-eyebrow">Exact Bite · Est. Capsule</p>
+        <p className="hero-eyebrow">Exact Bite · Capsule 01 · Embroidered</p>
         <h1>
           <span>Exact Bite</span>
           <span className="hero-sub-title">Capsule 01</span>
         </h1>
-        <p className="hero-lede">Heavyweight essentials in forest green, cream, and charcoal. Four pieces, one uniform.</p>
+        <p className="hero-lede">
+          Five heavyweight essentials with real satin-stitch embroidery, structured no-drawcord hoods, and studio-grade blanks.
+        </p>
         <a className="solid-btn hero-cta" href="#capsule">
           Shop Capsule 01
         </a>
       </div>
       <a className="hero-visual" href="#capsule" aria-label="Shop the Boxy Heavyweight Hoodie">
-        <img src={hoodie.image} alt="Exact Bite Boxy Heavyweight Hoodie in Ivy Green" />
+        <img src={hoodie.image} alt="Exact Bite Boxy Heavyweight Hoodie in Forest Green with embroidered chest mark" />
       </a>
     </section>
   )

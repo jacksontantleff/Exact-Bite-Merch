@@ -1,4 +1,4 @@
-export type ProductId = 'hoodie' | 'pants' | 'sweater' | 'beanie'
+export type ProductId = 'hoodie' | 'sweater' | 'pants' | 'beanie' | 'pombeanie'
 
 export type Colorway = {
   id: string
@@ -14,6 +14,7 @@ export type Product = {
   defaultColor: string
   sizes: string[]
   colors: Colorway[]
+  badges: string[]
   fabric: string
   gsm: string
   fit: string
@@ -48,19 +49,38 @@ export const products: Product[] = [
   {
     id: 'hoodie',
     name: 'Boxy Heavyweight Hoodie',
-    price: 74,
-    defaultColor: 'ivy',
+    price: 72,
+    defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
-      { id: 'ivy', name: 'Ivy Green', hex: '#1B3B2B', image: '/products/hoodie-ivy-branded.jpg' },
-      { id: 'black', name: 'Vintage Black', hex: '#2A2A2C', image: '/products/hoodie-black-branded.jpg' },
-      { id: 'cream', name: 'Warm Cream', hex: '#F3EFE6', image: '/products/hoodie-cream-branded.jpg' },
+      { id: 'forest', name: 'Forest Green', hex: '#1B3B2B', image: '/products/hoodie-forest-studio.jpg' },
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/hoodie-black-studio.jpg' },
+      { id: 'grey', name: 'Vintage Heather Grey', hex: '#8E9296', image: '/products/hoodie-grey-studio.jpg' },
+      { id: 'dust', name: 'Dust', hex: '#D9D2C5', image: '/products/hoodie-dust-studio.jpg' },
     ],
-    fabric: 'Garment-dyed heavyweight fleece',
-    gsm: '14 oz · ~475 GSM',
-    fit: 'Drop-shoulder boxy cut, double-lined hood',
-    care: 'Wash cold, inside out. Hang dry. Do not iron the mark.',
-    branding: 'Tonal minimalist chest wordmark',
+    badges: ['Embroidered', 'No-Drawcord Hood', '10 oz Fleece'],
+    fabric: 'Combed ring-spun cotton heavyweight fleece (Bella+Canvas 4719)',
+    gsm: '10 oz · 340 GSM',
+    fit: 'Boxy drop-shoulder cut, structured double-layered crossover hood with no drawstrings',
+    care: 'Wash cold, inside out. Hang dry. Do not iron over embroidery.',
+    branding: 'Micro centered EXACT BITE chest embroidery + exactbite.com left-wrist stitch',
+  },
+  {
+    id: 'sweater',
+    name: 'Heavyweight Embroidered Crewneck',
+    price: 68,
+    defaultColor: 'forest',
+    sizes: APPAREL_SIZES,
+    colors: [
+      { id: 'forest', name: 'Forest Green', hex: '#1A3F32', image: '/products/sweater-forest-studio.jpg' },
+      { id: 'cream', name: 'Bone', hex: '#EAE4D7', image: '/products/sweater-cream-studio.jpg' },
+    ],
+    badges: ['Embroidered', '8.5 oz Fleece'],
+    fabric: 'Tightly knit 3-end fleece with 100% cotton face (Cotton Heritage M2480)',
+    gsm: '8.5 oz · 288 GSM',
+    fit: 'Structured relaxed crewneck with double-needle ribbed cuffs and hem',
+    care: 'Wash cold, inside out. Tumble dry low or hang dry.',
+    branding: 'Micro centered EXACT BITE chest embroidery + exactbite.com left-wrist stitch',
   },
   {
     id: 'pants',
@@ -69,31 +89,16 @@ export const products: Product[] = [
     defaultColor: 'black',
     sizes: APPAREL_SIZES,
     colors: [
-      { id: 'black', name: 'Vintage Black', hex: '#2A2A2C', image: '/products/pants-black-branded.jpg' },
-      { id: 'charcoal', name: 'Slate Charcoal', hex: '#3C4046', image: '/products/pants-charcoal-branded.jpg' },
-      { id: 'ivy', name: 'Ivy Green', hex: '#1B3B2B', image: '/products/pants-ivy-branded.jpg' },
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/pants-black-studio.jpg' },
+      { id: 'charcoal', name: 'Carbon Grey', hex: '#45484C', image: '/products/pants-charcoal-studio.jpg' },
+      { id: 'ivy', name: 'Military Green', hex: '#3D4A3B', image: '/products/pants-ivy-studio.jpg' },
     ],
-    fabric: 'Heavyweight fleece with a clean open hem',
-    gsm: '14 oz · ~475 GSM',
-    fit: 'Wide open-hem drape, sits long over the shoe',
+    badges: ['Embroidered', '8.5 oz Fleece'],
+    fabric: 'Tightly knit 3-end cotton-face fleece (Cotton Heritage M7580)',
+    gsm: '8.5 oz · 288 GSM',
+    fit: 'Relaxed athletic drape with elasticated waist, pockets, and clean cuff',
     care: 'Wash cold, inside out. Hang dry.',
-    branding: 'Minimalist thigh mark',
-  },
-  {
-    id: 'sweater',
-    name: 'Forest Green Knit Sweater',
-    price: 72,
-    defaultColor: 'forest',
-    sizes: APPAREL_SIZES,
-    colors: [
-      { id: 'forest', name: 'Forest Green', hex: '#1A3F32', image: '/products/sweater-forest-branded.jpg' },
-      { id: 'cream', name: 'Warm Cream', hex: '#F3EFE6', image: '/products/sweater-cream-branded.jpg' },
-    ],
-    fabric: 'Cotton-blend knit with a dry hand',
-    gsm: 'Textured cotton-blend knit',
-    fit: 'Relaxed crewneck, easy through the body',
-    care: 'Hand wash cold or dry clean. Dry flat.',
-    branding: 'Subtle cream Exact Bite chest knit',
+    branding: 'Micro EXACT BITE upper-left thigh embroidery',
   },
   {
     id: 'beanie',
@@ -102,61 +107,79 @@ export const products: Product[] = [
     defaultColor: 'forest',
     sizes: ['OS'],
     colors: [
-      { id: 'black', name: 'Vintage Black', hex: '#2A2A2C', image: '/products/beanie-black-branded.jpg' },
-      { id: 'cream', name: 'Warm Cream', hex: '#F3EFE6', image: '/products/beanie-cream-branded.jpg' },
-      { id: 'forest', name: 'Forest Green', hex: '#1A3F32', image: '/products/beanie-forest-branded.jpg' },
+      { id: 'forest', name: 'Cypress Green', hex: '#2C4337', image: '/products/beanie-forest-studio.jpg' },
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/beanie-black-studio.jpg' },
+      { id: 'cream', name: 'Ecru', hex: '#EAE3D5', image: '/products/beanie-cream-studio.jpg' },
     ],
-    fabric: 'Heavy waffle knit with a folded cuff',
-    gsm: 'Chunky waffle knit',
-    fit: 'Relaxed fisherman body, never a tight skull cap',
+    badges: ['Embroidered', 'Ribbed Knit'],
+    fabric: 'Heavyweight ribbed fisherman knit (AS Colour 1120)',
+    gsm: 'Heavyweight ribbed acrylic knit',
+    fit: 'Structured shallow-to-mid fisherman cuff, holds its shape cleanly',
     care: 'Hand wash cold. Reshape and dry flat.',
-    branding: 'Tonal woven cuff mark',
+    branding: 'Direct front-cuff EXACT BITE satin-stitch embroidery',
+  },
+  {
+    id: 'pombeanie',
+    name: 'Heavyweight Pom-Pom Beanie',
+    price: 28,
+    defaultColor: 'black',
+    sizes: ['OS'],
+    colors: [
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/pombeanie-black-studio.jpg' },
+      { id: 'grey', name: 'Heather Grey', hex: '#9BA0A6', image: '/products/pombeanie-grey-studio.jpg' },
+    ],
+    badges: ['Embroidered', 'Pom-Pom Cuff'],
+    fabric: '12-inch knit cap with matching tonal pom-pom (Sportsman SP15)',
+    gsm: 'Heavyweight 100% acrylic knit',
+    fit: 'Classic folded cuff with plush tonal pom-pom crown',
+    care: 'Hand wash cold. Reshape and dry flat.',
+    branding: 'Direct front-cuff EXACT BITE satin-stitch embroidery',
   },
 ]
 
 export const looks: Look[] = [
   {
-    id: 'studio-morning',
+    id: 'everyday-uniform',
     index: '01',
+    name: 'Everyday Uniform',
+    image: '/looks/04-everyday-uniform.jpg',
+    pieces: [
+      { productId: 'beanie', colorId: 'forest', pin: { x: 50, y: 9 } },
+      { productId: 'hoodie', colorId: 'forest', pin: { x: 50, y: 32 } },
+      { productId: 'pants', colorId: 'black', pin: { x: 50, y: 70 } },
+    ],
+  },
+  {
+    id: 'studio-morning',
+    index: '02',
     name: 'Studio Morning',
     image: '/looks/01-studio-morning.jpg',
     pieces: [
-      { productId: 'beanie', colorId: 'cream', pin: { x: 50, y: 9 } },
-      { productId: 'hoodie', colorId: 'cream', pin: { x: 50, y: 32 } },
+      { productId: 'pombeanie', colorId: 'grey', pin: { x: 50, y: 9 } },
+      { productId: 'hoodie', colorId: 'grey', pin: { x: 50, y: 32 } },
       { productId: 'pants', colorId: 'black', pin: { x: 50, y: 68 } },
     ],
   },
   {
     id: 'after-hours',
-    index: '02',
+    index: '03',
     name: 'After Hours',
     image: '/looks/02-after-hours.jpg',
     pieces: [
-      { productId: 'beanie', colorId: 'black', pin: { x: 50, y: 9 } },
+      { productId: 'pombeanie', colorId: 'black', pin: { x: 50, y: 9 } },
       { productId: 'hoodie', colorId: 'black', pin: { x: 50, y: 32 } },
       { productId: 'pants', colorId: 'charcoal', pin: { x: 50, y: 70 } },
     ],
   },
   {
     id: 'off-duty',
-    index: '03',
+    index: '04',
     name: 'Off Duty',
     image: '/looks/03-off-duty.jpg',
     pieces: [
-      { productId: 'beanie', colorId: 'forest', pin: { x: 50, y: 9 } },
-      { productId: 'hoodie', colorId: 'ivy', pin: { x: 50, y: 32 } },
-      { productId: 'pants', colorId: 'ivy', pin: { x: 50, y: 70 } },
-    ],
-  },
-  {
-    id: 'everyday-uniform',
-    index: '04',
-    name: 'Everyday Uniform',
-    image: '/looks/04-everyday-uniform.jpg',
-    pieces: [
       { productId: 'beanie', colorId: 'cream', pin: { x: 50, y: 9 } },
       { productId: 'sweater', colorId: 'forest', pin: { x: 50, y: 32 } },
-      { productId: 'pants', colorId: 'charcoal', pin: { x: 50, y: 70 } },
+      { productId: 'pants', colorId: 'ivy', pin: { x: 50, y: 70 } },
     ],
   },
 ]
@@ -165,36 +188,40 @@ export const sizeGuides: Record<ProductId, SizeGuide> = {
   hoodie: {
     columns: ['Size', 'Chest', 'Length', 'Sleeve'],
     rows: [
-      ['S', '22', '26', '24'],
-      ['M', '23.5', '27', '24.5'],
-      ['L', '25', '28', '25'],
-      ['XL', '26.5', '29', '25.5'],
-      ['XXL', '28', '30', '26'],
-    ],
-  },
-  pants: {
-    columns: ['Size', 'Waist', 'Inseam', 'Hem'],
-    rows: [
-      ['S', '14', '30', '10'],
-      ['M', '15', '30.5', '10.5'],
-      ['L', '16', '31', '11'],
-      ['XL', '17', '31.5', '11.5'],
-      ['XXL', '18', '32', '12'],
+      ['S', '23', '26.5', '23.5'],
+      ['M', '24.5', '27.5', '24'],
+      ['L', '26', '28.5', '24.5'],
+      ['XL', '27.5', '29.5', '25'],
+      ['XXL', '29', '30.5', '25.5'],
     ],
   },
   sweater: {
     columns: ['Size', 'Chest', 'Length', 'Sleeve'],
     rows: [
-      ['S', '21', '25.5', '24'],
-      ['M', '22.5', '26.5', '24.5'],
-      ['L', '24', '27.5', '25'],
-      ['XL', '25.5', '28.5', '25.5'],
-      ['XXL', '27', '29.5', '26'],
+      ['S', '21', '26.5', '24'],
+      ['M', '22.5', '27.5', '24.5'],
+      ['L', '24', '28.5', '25'],
+      ['XL', '25.5', '29.5', '25.5'],
+      ['XXL', '27', '30.5', '26'],
+    ],
+  },
+  pants: {
+    columns: ['Size', 'Waist', 'Inseam', 'Outseam'],
+    rows: [
+      ['S', '14.5', '30', '40'],
+      ['M', '15.5', '30.5', '41'],
+      ['L', '16.5', '31', '42'],
+      ['XL', '17.5', '31.5', '43'],
+      ['XXL', '18.5', '32', '44'],
     ],
   },
   beanie: {
     columns: ['Size', 'Width', 'Height'],
-    rows: [['OS', '9', '9.5']],
+    rows: [['OS', '8.5', '8']],
+  },
+  pombeanie: {
+    columns: ['Size', 'Width', 'Height'],
+    rows: [['OS', '8.5', '11']],
   },
 }
 

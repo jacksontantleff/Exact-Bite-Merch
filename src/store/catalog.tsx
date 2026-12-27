@@ -45,12 +45,14 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo<CatalogContextValue>(() => {
-    const variantFor = (productId: ProductId, colorId: string, size: string) =>
-      variants[productId]?.find((variant) => variant.colorId === colorId && variant.size === size) ?? null
+    const variantFor = (productId: ProductId, colorId: string, size: string) => {
+      const matches = variants[productId]?.filter((variant) => variant.colorId === colorId && variant.size === size) ?? []
+      return matches.find((variant) => variant.active) ?? matches[0] ?? null
+    }
     return {
       ready,
       priceFor: (productId) => {
-        const live = variants[productId]?.[0]?.priceCents
+        const live = variants[productId]?.find((variant) => variant.active)?.priceCents
         if (live != null) return live / 100
         return products.find((product) => product.id === productId)?.price ?? 0
       },

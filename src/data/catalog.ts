@@ -1,10 +1,13 @@
-export type ProductId = 'hoodie' | 'sweater' | 'pants' | 'beanie' | 'pombeanie'
+export type ProductId = 'hoodie' | 'tee' | 'sweater' | 'pants' | 'beanie' | 'pombeanie'
 
 export type Colorway = {
   id: string
   name: string
   hex: string
   image: string
+  altImage?: string
+  primaryView?: string
+  altView?: string
 }
 
 export type Product = {
@@ -66,6 +69,66 @@ export const products: Product[] = [
     branding: 'Micro centered EXACT BITE chest embroidery + exactbite.com left-wrist stitch',
   },
   {
+    id: 'tee',
+    name: 'Boxy Heavyweight Tee',
+    price: 38,
+    defaultColor: 'forest',
+    sizes: APPAREL_SIZES,
+    colors: [
+      {
+        id: 'forest',
+        name: 'Forest Green',
+        hex: '#1B3B2B',
+        image: '/products/tee-forest-back-studio.jpg',
+        altImage: '/products/tee-forest-front-studio.jpg',
+        primaryView: 'Back',
+        altView: 'Front',
+      },
+      {
+        id: 'black',
+        name: 'Black',
+        hex: '#1D1E20',
+        image: '/products/tee-black-back-studio.jpg',
+        altImage: '/products/tee-black-front-studio.jpg',
+        primaryView: 'Back',
+        altView: 'Front',
+      },
+      {
+        id: 'cream',
+        name: 'Natural',
+        hex: '#EFECE4',
+        image: '/products/tee-cream-back-studio.jpg',
+        altImage: '/products/tee-cream-front-studio.jpg',
+        primaryView: 'Back',
+        altView: 'Front',
+      },
+    ],
+    badges: ['Boxy Fit', 'Drop Shoulder', 'Front + Back Print'],
+    fabric: '100% Airlume combed ring-spun heavyweight cotton (Bella+Canvas 3010)',
+    gsm: '6.0 oz · Heavyweight Cotton',
+    fit: 'Relaxed oversized boxy cut with dropped shoulders and thick ribbed collar',
+    care: 'Wash cold, inside out. Hang dry.',
+    branding: 'Minimalist EXACT BITE left-chest mark + Precision Nutrition editorial back lockup',
+  },
+  {
+    id: 'pants',
+    name: 'Open-Hem Wide-Leg Pants',
+    price: 64,
+    defaultColor: 'forest',
+    sizes: APPAREL_SIZES,
+    colors: [
+      { id: 'forest', name: 'Forest Green', hex: '#1D3326', image: '/products/widepants-forest-studio.jpg' },
+      { id: 'black', name: 'Washed Black', hex: '#191A1C', image: '/products/widepants-black-studio.jpg' },
+      { id: 'grey', name: 'Carbon Grey', hex: '#5C605E', image: '/products/widepants-grey-studio.jpg' },
+    ],
+    badges: ['Open Hem', 'Wide Leg', '300 GSM Stretch'],
+    fabric: '95% combed cotton, 5% elastane heavyweight stretch jersey',
+    gsm: '8.8 oz · 300 GSM',
+    fit: 'True wide straight-leg drape with clean open hem — zero tight ankle cuffs',
+    care: 'Wash cold, inside out. Hang dry.',
+    branding: 'Crisp cream EXACT BITE upper-left thigh wordmark',
+  },
+  {
     id: 'sweater',
     name: 'Heavyweight Embroidered Crewneck',
     price: 68,
@@ -81,24 +144,6 @@ export const products: Product[] = [
     fit: 'Structured relaxed crewneck with double-needle ribbed cuffs and hem',
     care: 'Wash cold, inside out. Tumble dry low or hang dry.',
     branding: 'Micro centered EXACT BITE chest embroidery + exactbite.com left-wrist stitch',
-  },
-  {
-    id: 'pants',
-    name: 'Wide Relaxed Sweatpants',
-    price: 64,
-    defaultColor: 'black',
-    sizes: APPAREL_SIZES,
-    colors: [
-      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/pants-black-studio.jpg' },
-      { id: 'charcoal', name: 'Carbon Grey', hex: '#45484C', image: '/products/pants-charcoal-studio.jpg' },
-      { id: 'ivy', name: 'Military Green', hex: '#3D4A3B', image: '/products/pants-ivy-studio.jpg' },
-    ],
-    badges: ['Embroidered', '8.5 oz Fleece'],
-    fabric: 'Tightly knit 3-end cotton-face fleece (Cotton Heritage M7580)',
-    gsm: '8.5 oz · 288 GSM',
-    fit: 'Relaxed athletic drape with elasticated waist, pockets, and clean cuff',
-    care: 'Wash cold, inside out. Hang dry.',
-    branding: 'Micro EXACT BITE upper-left thigh embroidery',
   },
   {
     id: 'beanie',
@@ -168,7 +213,7 @@ export const looks: Look[] = [
     pieces: [
       { productId: 'pombeanie', colorId: 'black', pin: { x: 50, y: 9 } },
       { productId: 'hoodie', colorId: 'black', pin: { x: 50, y: 32 } },
-      { productId: 'pants', colorId: 'charcoal', pin: { x: 50, y: 70 } },
+      { productId: 'pants', colorId: 'grey', pin: { x: 50, y: 70 } },
     ],
   },
   {
@@ -179,7 +224,7 @@ export const looks: Look[] = [
     pieces: [
       { productId: 'beanie', colorId: 'cream', pin: { x: 50, y: 9 } },
       { productId: 'sweater', colorId: 'forest', pin: { x: 50, y: 32 } },
-      { productId: 'pants', colorId: 'ivy', pin: { x: 50, y: 70 } },
+      { productId: 'pants', colorId: 'forest', pin: { x: 50, y: 70 } },
     ],
   },
 ]
@@ -195,6 +240,16 @@ export const sizeGuides: Record<ProductId, SizeGuide> = {
       ['XXL', '29', '30.5', '25.5'],
     ],
   },
+  tee: {
+    columns: ['Size', 'Chest', 'Length', 'Shoulder'],
+    rows: [
+      ['S', '21.5', '27.5', '20.5'],
+      ['M', '23', '28.5', '21.5'],
+      ['L', '24.5', '29.5', '22.5'],
+      ['XL', '26', '30.5', '23.5'],
+      ['XXL', '27.5', '31.5', '24.5'],
+    ],
+  },
   sweater: {
     columns: ['Size', 'Chest', 'Length', 'Sleeve'],
     rows: [
@@ -208,11 +263,11 @@ export const sizeGuides: Record<ProductId, SizeGuide> = {
   pants: {
     columns: ['Size', 'Waist', 'Inseam', 'Outseam'],
     rows: [
-      ['S', '14.5', '30', '40'],
-      ['M', '15.5', '30.5', '41'],
-      ['L', '16.5', '31', '42'],
-      ['XL', '17.5', '31.5', '43'],
-      ['XXL', '18.5', '32', '44'],
+      ['S', '14.5', '30', '40.5'],
+      ['M', '15.5', '30.5', '41.5'],
+      ['L', '16.5', '31', '42.5'],
+      ['XL', '17.5', '31.5', '43.5'],
+      ['XXL', '18.5', '32', '44.5'],
     ],
   },
   beanie: {

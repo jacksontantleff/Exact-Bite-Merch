@@ -11,7 +11,7 @@ export function Hero() {
           <span className="hero-sub-title">Capsule 01</span>
         </h1>
         <p className="hero-lede">
-          Five heavyweight essentials with real satin-stitch embroidery, structured no-drawcord hoods, and studio-grade blanks.
+          Six heavyweight essentials — structured no-drawcord hoodies, boxy drop-shoulder tees, open-hem wide-leg pants, and embroidered knits.
         </p>
         <a className="solid-btn hero-cta" href="#capsule">
           Shop Capsule 01

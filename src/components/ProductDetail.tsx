@@ -20,8 +20,10 @@ export function ProductDetail({
   const catalog = useCatalog()
   const [colorId, setColorId] = useState(initialColorId)
   const [size, setSize] = useState<string | null>(product.sizes.length === 1 ? product.sizes[0] : null)
+  const [showAlt, setShowAlt] = useState(false)
   const color = getColor(product, colorId)
   const soldOut = size ? catalog.soldOut(product.id, color.id, size) : false
+  const activeSrc = showAlt && color.altImage ? color.altImage : color.image
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -44,7 +46,45 @@ export function ProductDetail({
           ×
         </button>
         <div className="detail-media">
-          <img src={color.image} alt={`${product.name} in ${color.name} with the Exact Bite mark`} />
+          <img src={activeSrc} alt={`${product.name} in ${color.name} with the Exact Bite mark`} />
+          {color.altImage && (
+            <div style={{ display: 'flex', gap: '8px', marginTop: '10px', justifyContent: 'center' }}>
+              <button
+                type="button"
+                onClick={() => setShowAlt(false)}
+                style={{
+                  padding: '6px 14px',
+                  fontSize: '12px',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  borderRadius: '999px',
+                  border: '1px solid #1B3B2B',
+                  background: !showAlt ? '#1B3B2B' : 'transparent',
+                  color: !showAlt ? '#F4F1EA' : '#1B3B2B',
+                  cursor: 'pointer',
+                }}
+              >
+                {color.primaryView ?? 'Back'} View
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowAlt(true)}
+                style={{
+                  padding: '6px 14px',
+                  fontSize: '12px',
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  borderRadius: '999px',
+                  border: '1px solid #1B3B2B',
+                  background: showAlt ? '#1B3B2B' : 'transparent',
+                  color: showAlt ? '#F4F1EA' : '#1B3B2B',
+                  cursor: 'pointer',
+                }}
+              >
+                {color.altView ?? 'Front'} View
+              </button>
+            </div>
+          )}
           <div className="detail-thumbs" aria-label="Colorways">
             {product.colors.map((item) => (
               <button

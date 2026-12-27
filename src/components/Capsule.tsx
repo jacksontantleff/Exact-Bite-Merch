@@ -11,7 +11,7 @@ export function Capsule({ onOpen }: { onOpen: (id: ProductId, colorId: string) =
       <div className="section-head capsule-head">
         <p>Capsule 01</p>
         <h2>The Collection</h2>
-        <span>Five embroidered pieces. Heavyweight blanks. Direct-stitched Exact Bite mark on every one.</span>
+        <span>Six heavyweight pieces. Boxy silhouettes, open-hem wide-leg pants, and elevated Exact Bite branding.</span>
       </div>
       <div className="capsule-grid">
         {products.map((product) => (
@@ -28,20 +28,51 @@ function CapsuleCard({ productId, onOpen }: { productId: ProductId; onOpen: (id:
   const catalog = useCatalog()
   const [colorId, setColorId] = useState(product.defaultColor)
   const [size, setSize] = useState(defaultSize(product))
+  const [showAlt, setShowAlt] = useState(false)
   const color = getColor(product, colorId)
   const soldOut = catalog.soldOut(product.id, color.id, size)
+  const activeSrc = showAlt && color.altImage ? color.altImage : color.image
 
   return (
     <article className="capsule-card">
-      <button
-        className="capsule-photo"
-        type="button"
-        onClick={() => onOpen(product.id, color.id)}
-        aria-label={`View ${product.name} details`}
-      >
-        <img src={color.image} alt={`${product.name} in ${color.name} with embroidered Exact Bite mark`} />
-        <span className="capsule-view">View details</span>
-      </button>
+      <div style={{ position: 'relative' }}>
+        <button
+          className="capsule-photo"
+          type="button"
+          onClick={() => onOpen(product.id, color.id)}
+          aria-label={`View ${product.name} details`}
+        >
+          <img src={activeSrc} alt={`${product.name} in ${color.name} with Exact Bite branding`} />
+          <span className="capsule-view">View details</span>
+        </button>
+        {color.altImage && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation()
+              setShowAlt((prev) => !prev)
+            }}
+            style={{
+              position: 'absolute',
+              top: '12px',
+              right: '12px',
+              background: 'rgba(25, 26, 28, 0.84)',
+              color: '#F4F1EA',
+              border: 'none',
+              borderRadius: '999px',
+              padding: '5px 11px',
+              fontSize: '11px',
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              zIndex: 2,
+            }}
+            aria-label={`Switch to ${showAlt ? (color.primaryView ?? 'Back') : (color.altView ?? 'Front')} view`}
+          >
+            {showAlt ? `Show ${color.primaryView ?? 'Back'}` : `Show ${color.altView ?? 'Front'}`}
+          </button>
+        )}
+      </div>
       <div className="capsule-info">
         <div className="capsule-badges" aria-label="Product specifications">
           {product.badges.map((badge) => (

@@ -26,7 +26,7 @@ export function BundleBar() {
       <div className="bundle-copy">
         <p className="eyebrow">The Full Look</p>
         <h2>{look.name}</h2>
-        <p>Beanie, knit, and sweatpants together — 10% off when you take the full look.</p>
+        <p>Hoodie, wide-leg pants, and beanie together — 10% off when you take the full look.</p>
         <div className="bundle-price">
           <strong>{formatPrice(lookBundlePrice(look))}</strong>
           <s>{formatPrice(lookSubtotal(look))}</s>

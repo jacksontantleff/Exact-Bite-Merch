@@ -1,4 +1,4 @@
-export type ProductId = 'hoodie' | 'tee' | 'sweater' | 'pants' | 'beanie' | 'pombeanie'
+export type ProductId = 'hoodie' | 'sculpted' | 'tee' | 'sweater' | 'pants' | 'beanie' | 'pombeanie'
 
 export type Colorway = {
   id: string
@@ -8,6 +8,12 @@ export type Colorway = {
   altImage?: string
   primaryView?: string
   altView?: string
+  gallery?: GalleryImage[]
+}
+
+export type GalleryImage = {
+  src: string
+  label: string
 }
 
 export type Product = {
@@ -56,17 +62,34 @@ export const products: Product[] = [
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
-      { id: 'forest', name: 'Forest Green', hex: '#1B3B2B', image: '/products/hoodie-forest-studio.jpg' },
-      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/hoodie-black-studio.jpg' },
-      { id: 'grey', name: 'Vintage Heather Grey', hex: '#8E9296', image: '/products/hoodie-grey-studio.jpg' },
-      { id: 'dust', name: 'Dust', hex: '#D9D2C5', image: '/products/hoodie-dust-studio.jpg' },
+      { id: 'forest', name: 'Forest Green', hex: '#1B3B2B', image: '/products/gallery/hoodie-forest-front.jpg', gallery: [{ src: '/products/gallery/hoodie-forest-front.jpg', label: 'Front' }, { src: '/products/gallery/hoodie-forest-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/hoodie-forest-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/hoodie-forest-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/hoodie-forest-back.jpg', label: 'Back' }] },
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/gallery/hoodie-black-front.jpg', gallery: [{ src: '/products/gallery/hoodie-black-front.jpg', label: 'Front' }, { src: '/products/gallery/hoodie-black-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/hoodie-black-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/hoodie-black-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/hoodie-black-back.jpg', label: 'Back' }] },
+      { id: 'grey', name: 'Vintage Heather Grey', hex: '#8E9296', image: '/products/gallery/hoodie-grey-front.jpg', gallery: [{ src: '/products/gallery/hoodie-grey-front.jpg', label: 'Front' }, { src: '/products/gallery/hoodie-grey-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/hoodie-grey-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/hoodie-grey-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/hoodie-grey-back.jpg', label: 'Back' }] },
+      { id: 'dust', name: 'Dust', hex: '#D9D2C5', image: '/products/gallery/hoodie-dust-front.jpg', gallery: [{ src: '/products/gallery/hoodie-dust-front.jpg', label: 'Front' }, { src: '/products/gallery/hoodie-dust-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/hoodie-dust-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/hoodie-dust-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/hoodie-dust-back.jpg', label: 'Back' }] },
     ],
     badges: ['Embroidered', 'No-Drawcord Hood', '10 oz Fleece'],
     fabric: 'Combed ring-spun cotton heavyweight fleece (Bella+Canvas 4719)',
     gsm: '10 oz · 340 GSM',
     fit: 'Boxy drop-shoulder cut, structured double-layered crossover hood with no drawstrings',
     care: 'Wash cold, inside out. Hang dry. Do not iron over embroidery.',
-    branding: 'Micro centered EXACT BITE chest embroidery + exactbite.com left-wrist stitch',
+    branding: 'Small centered EXACT BITE chest embroidery, exactbite.com on the left wrist',
+  },
+  {
+    id: 'sculpted',
+    name: 'Sculpted Heavyweight Hoodie',
+    price: 90,
+    defaultColor: 'black',
+    sizes: APPAREL_SIZES,
+    colors: [
+      { id: 'black', name: 'Black', hex: '#212728', image: '/products/gallery/sculpted-black-front.jpg', gallery: [{ src: '/products/gallery/sculpted-black-front.jpg', label: 'Front' }, { src: '/products/gallery/sculpted-black-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/sculpted-black-back.jpg', label: 'Back' }] },
+      { id: 'stone', name: 'Stone', hex: '#C1B8A1', image: '/products/gallery/sculpted-stone-front.jpg', gallery: [{ src: '/products/gallery/sculpted-stone-front.jpg', label: 'Front' }, { src: '/products/gallery/sculpted-stone-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/sculpted-stone-back.jpg', label: 'Back' }] },
+    ],
+    badges: ['Embroidered', '15 oz Organic Fleece'],
+    fabric: '80% organic combed ring-spun cotton, 20% recycled polyester, brushed fleece with an organic cotton face (Stanley/Stella SASU057)',
+    gsm: '15 oz · 500 GSM',
+    fit: 'Structured heavyweight fit with a double-layer hood and cotton rib at the cuffs and hem',
+    care: 'Wash cold, inside out. Hang dry. Do not iron over embroidery.',
+    branding: 'Small centered EXACT BITE chest embroidery + exactbite.com left-wrist stitch',
   },
   {
     id: 'tee',
@@ -75,40 +98,16 @@ export const products: Product[] = [
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
-      {
-        id: 'forest',
-        name: 'Forest Green',
-        hex: '#1B3B2B',
-        image: '/products/tee-forest-back-studio.jpg',
-        altImage: '/products/tee-forest-front-studio.jpg',
-        primaryView: 'Back',
-        altView: 'Front',
-      },
-      {
-        id: 'black',
-        name: 'Black',
-        hex: '#1D1E20',
-        image: '/products/tee-black-back-studio.jpg',
-        altImage: '/products/tee-black-front-studio.jpg',
-        primaryView: 'Back',
-        altView: 'Front',
-      },
-      {
-        id: 'cream',
-        name: 'Natural',
-        hex: '#EFECE4',
-        image: '/products/tee-cream-back-studio.jpg',
-        altImage: '/products/tee-cream-front-studio.jpg',
-        primaryView: 'Back',
-        altView: 'Front',
-      },
+      { id: 'forest', name: 'Forest Green', hex: '#1B3B2B', image: '/products/tee-forest-front-studio.jpg', gallery: [{ src: '/products/tee-forest-front-studio.jpg', label: 'Front' }, { src: '/products/gallery/tee-forest-chest-detail.jpg', label: 'Chest mark detail' }, { src: '/products/tee-forest-back-studio.jpg', label: 'Back' }, { src: '/products/gallery/tee-forest-back-detail.jpg', label: 'Back print detail' }] },
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/tee-black-front-studio.jpg', gallery: [{ src: '/products/tee-black-front-studio.jpg', label: 'Front' }, { src: '/products/gallery/tee-black-chest-detail.jpg', label: 'Chest mark detail' }, { src: '/products/tee-black-back-studio.jpg', label: 'Back' }, { src: '/products/gallery/tee-black-back-detail.jpg', label: 'Back print detail' }] },
+      { id: 'cream', name: 'Natural', hex: '#EFECE4', image: '/products/tee-cream-front-studio.jpg', gallery: [{ src: '/products/tee-cream-front-studio.jpg', label: 'Front' }, { src: '/products/gallery/tee-cream-chest-detail.jpg', label: 'Chest mark detail' }, { src: '/products/tee-cream-back-studio.jpg', label: 'Back' }, { src: '/products/gallery/tee-cream-back-detail.jpg', label: 'Back print detail' }] },
     ],
     badges: ['Boxy Fit', 'Drop Shoulder', 'Front + Back Print'],
     fabric: '100% Airlume combed ring-spun heavyweight cotton (Bella+Canvas 3010)',
     gsm: '6.0 oz · Heavyweight Cotton',
-    fit: 'Relaxed oversized boxy cut with dropped shoulders and thick ribbed collar',
+    fit: 'Relaxed boxy cut with dropped shoulders and a thick ribbed collar',
     care: 'Wash cold, inside out. Hang dry.',
-    branding: 'Minimalist EXACT BITE left-chest mark + Precision Nutrition editorial back lockup',
+    branding: 'Small EXACT BITE left-chest mark, EXACT BITE back print',
   },
   {
     id: 'pants',
@@ -117,16 +116,16 @@ export const products: Product[] = [
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
-      { id: 'forest', name: 'Forest Green', hex: '#1D3326', image: '/products/widepants-forest-studio.jpg' },
-      { id: 'black', name: 'Washed Black', hex: '#191A1C', image: '/products/widepants-black-studio.jpg' },
-      { id: 'grey', name: 'Carbon Grey', hex: '#5C605E', image: '/products/widepants-grey-studio.jpg' },
+      { id: 'forest', name: 'Forest Green', hex: '#1D3326', image: '/products/widepants-forest-studio.jpg', gallery: [{ src: '/products/widepants-forest-studio.jpg', label: 'Front' }, { src: '/products/gallery/pants-forest-thigh-detail.jpg', label: 'Thigh mark detail' }] },
+      { id: 'black', name: 'Washed Black', hex: '#191A1C', image: '/products/widepants-black-studio.jpg', gallery: [{ src: '/products/widepants-black-studio.jpg', label: 'Front' }, { src: '/products/gallery/pants-black-thigh-detail.jpg', label: 'Thigh mark detail' }] },
+      { id: 'grey', name: 'Carbon Grey', hex: '#5C605E', image: '/products/widepants-grey-studio.jpg', gallery: [{ src: '/products/widepants-grey-studio.jpg', label: 'Front' }, { src: '/products/gallery/pants-grey-thigh-detail.jpg', label: 'Thigh mark detail' }] },
     ],
     badges: ['Open Hem', 'Wide Leg', '300 GSM Stretch'],
     fabric: '95% combed cotton, 5% elastane heavyweight stretch jersey',
     gsm: '8.8 oz · 300 GSM',
-    fit: 'True wide straight-leg drape with clean open hem — zero tight ankle cuffs',
+    fit: 'Wide, straight leg with a clean open hem',
     care: 'Wash cold, inside out. Hang dry.',
-    branding: 'Crisp cream EXACT BITE upper-left thigh wordmark',
+    branding: 'Small EXACT BITE wordmark on the upper left thigh',
   },
   {
     id: 'sweater',
@@ -135,33 +134,33 @@ export const products: Product[] = [
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
-      { id: 'forest', name: 'Forest Green', hex: '#1A3F32', image: '/products/sweater-forest-studio.jpg' },
-      { id: 'cream', name: 'Bone', hex: '#EAE4D7', image: '/products/sweater-cream-studio.jpg' },
+      { id: 'forest', name: 'Forest Green', hex: '#1A3F32', image: '/products/gallery/sweater-forest-front.jpg', gallery: [{ src: '/products/gallery/sweater-forest-front.jpg', label: 'Front' }, { src: '/products/gallery/sweater-forest-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/sweater-forest-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/sweater-forest-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/sweater-forest-back.jpg', label: 'Back' }] },
+      { id: 'cream', name: 'Bone', hex: '#EAE4D7', image: '/products/gallery/sweater-cream-front.jpg', gallery: [{ src: '/products/gallery/sweater-cream-front.jpg', label: 'Front' }, { src: '/products/gallery/sweater-cream-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/sweater-cream-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/sweater-cream-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/sweater-cream-back.jpg', label: 'Back' }] },
     ],
     badges: ['Embroidered', '8.5 oz Fleece'],
     fabric: 'Tightly knit 3-end fleece with 100% cotton face (Cotton Heritage M2480)',
     gsm: '8.5 oz · 288 GSM',
     fit: 'Structured relaxed crewneck with double-needle ribbed cuffs and hem',
     care: 'Wash cold, inside out. Tumble dry low or hang dry.',
-    branding: 'Micro centered EXACT BITE chest embroidery + exactbite.com left-wrist stitch',
+    branding: 'Small centered EXACT BITE chest embroidery, exactbite.com on the left wrist',
   },
   {
     id: 'beanie',
-    name: 'Heavyweight Waffle Beanie',
+    name: 'Cuffed Beanie',
     price: 26,
-    defaultColor: 'forest',
+    defaultColor: 'spruce',
     sizes: ['OS'],
     colors: [
-      { id: 'forest', name: 'Cypress Green', hex: '#2C4337', image: '/products/beanie-forest-studio.jpg' },
-      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/beanie-black-studio.jpg' },
-      { id: 'cream', name: 'Ecru', hex: '#EAE3D5', image: '/products/beanie-cream-studio.jpg' },
+      { id: 'spruce', name: 'Spruce', hex: '#0F4A33', image: '/products/gallery/cuffed-spruce-front.jpg', gallery: [{ src: '/products/gallery/cuffed-spruce-front.jpg', label: 'Front' }, { src: '/products/gallery/cuffed-spruce-cuff-detail.jpg', label: 'Cuff embroidery detail' }] },
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/gallery/cuffed-black-front.jpg', gallery: [{ src: '/products/gallery/cuffed-black-front.jpg', label: 'Front' }, { src: '/products/gallery/cuffed-black-cuff-detail.jpg', label: 'Cuff embroidery detail' }] },
+      { id: 'grey', name: 'Heather Grey', hex: '#A19F9B', image: '/products/gallery/cuffed-grey-front.jpg', gallery: [{ src: '/products/gallery/cuffed-grey-front.jpg', label: 'Front' }, { src: '/products/gallery/cuffed-grey-cuff-detail.jpg', label: 'Cuff embroidery detail' }] },
     ],
-    badges: ['Embroidered', 'Ribbed Knit'],
-    fabric: 'Heavyweight ribbed fisherman knit (AS Colour 1120)',
-    gsm: 'Heavyweight ribbed acrylic knit',
-    fit: 'Structured shallow-to-mid fisherman cuff, holds its shape cleanly',
+    badges: ['Embroidered', 'Cuffed Knit'],
+    fabric: '100% turbo acrylic rib knit (Yupoong 1501KC)',
+    gsm: '12 in knit, classic cuffed fit',
+    fit: 'Classic cuffed beanie with a relaxed, easy fit',
     care: 'Hand wash cold. Reshape and dry flat.',
-    branding: 'Direct front-cuff EXACT BITE satin-stitch embroidery',
+    branding: 'EXACT BITE satin-stitch embroidery on the front cuff',
   },
   {
     id: 'pombeanie',
@@ -170,8 +169,8 @@ export const products: Product[] = [
     defaultColor: 'black',
     sizes: ['OS'],
     colors: [
-      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/pombeanie-black-studio.jpg' },
-      { id: 'grey', name: 'Heather Grey', hex: '#9BA0A6', image: '/products/pombeanie-grey-studio.jpg' },
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/gallery/pombeanie-black-front.jpg', gallery: [{ src: '/products/gallery/pombeanie-black-front.jpg', label: 'Front' }, { src: '/products/gallery/pombeanie-black-cuff-detail.jpg', label: 'Cuff embroidery detail' }] },
+      { id: 'grey', name: 'Heather Grey', hex: '#9BA0A6', image: '/products/gallery/pombeanie-grey-front.jpg', gallery: [{ src: '/products/gallery/pombeanie-grey-front.jpg', label: 'Front' }, { src: '/products/gallery/pombeanie-grey-cuff-detail.jpg', label: 'Cuff embroidery detail' }] },
     ],
     badges: ['Embroidered', 'Pom-Pom Cuff'],
     fabric: '12-inch knit cap with matching tonal pom-pom (Sportsman SP15)',
@@ -189,7 +188,7 @@ export const looks: Look[] = [
     name: 'Everyday Uniform',
     image: '/looks/04-everyday-uniform.jpg',
     pieces: [
-      { productId: 'beanie', colorId: 'forest', pin: { x: 50, y: 9 } },
+      { productId: 'beanie', colorId: 'spruce', pin: { x: 50, y: 9 } },
       { productId: 'hoodie', colorId: 'forest', pin: { x: 50, y: 32 } },
       { productId: 'pants', colorId: 'black', pin: { x: 50, y: 70 } },
     ],
@@ -222,7 +221,7 @@ export const looks: Look[] = [
     name: 'Off Duty',
     image: '/looks/03-off-duty.jpg',
     pieces: [
-      { productId: 'beanie', colorId: 'cream', pin: { x: 50, y: 9 } },
+      { productId: 'beanie', colorId: 'grey', pin: { x: 50, y: 9 } },
       { productId: 'sweater', colorId: 'forest', pin: { x: 50, y: 32 } },
       { productId: 'pants', colorId: 'forest', pin: { x: 50, y: 70 } },
     ],
@@ -238,6 +237,16 @@ export const sizeGuides: Record<ProductId, SizeGuide> = {
       ['L', '26', '28.5', '24.5'],
       ['XL', '27.5', '29.5', '25'],
       ['XXL', '29', '30.5', '25.5'],
+    ],
+  },
+  sculpted: {
+    columns: ['Size', 'Chest', 'Length', 'Sleeve'],
+    rows: [
+      ['S', '24', '25.25', '21.75'],
+      ['M', '25.5', '26.5', '22.5'],
+      ['L', '27.25', '27.5', '23.25'],
+      ['XL', '29.25', '28.75', '23.5'],
+      ['XXL', '31', '29.75', '23.5'],
     ],
   },
   tee: {

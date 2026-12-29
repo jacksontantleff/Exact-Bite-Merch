@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { formatPrice, getColor, getProduct, type ProductId } from '../data/catalog'
 import { useBag } from '../store/bag'
 import { useCatalog } from '../store/catalog'
@@ -20,14 +20,20 @@ export function ProductDetail({
   const catalog = useCatalog()
   const [colorId, setColorId] = useState(initialColorId)
   const [size, setSize] = useState<string | null>(product.sizes.length === 1 ? product.sizes[0] : null)
-  const [showAlt, setShowAlt] = useState(false)
+  const [index, setIndex] = useState(0)
+  const touchX = useRef<number | null>(null)
   const color = getColor(product, colorId)
   const soldOut = size ? catalog.soldOut(product.id, color.id, size) : false
-  const activeSrc = showAlt && color.altImage ? color.altImage : color.image
+  const gallery = color.gallery?.length ? color.gallery : [{ src: color.image, label: 'Front' }]
+  const current = gallery[Math.min(index, gallery.length - 1)]
+
+  const go = (next: number) => setIndex((next + gallery.length) % gallery.length)
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose()
+      if (event.key === 'ArrowRight') setIndex((i) => (i + 1) % gallery.length)
+      if (event.key === 'ArrowLeft') setIndex((i) => (i - 1 + gallery.length) % gallery.length)
     }
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -36,7 +42,7 @@ export function ProductDetail({
       document.body.style.overflow = previous
       window.removeEventListener('keydown', onKey)
     }
-  }, [onClose])
+  }, [onClose, gallery.length])
 
   return (
     <div className="detail-overlay" role="dialog" aria-modal="true" aria-label={product.name}>
@@ -46,58 +52,56 @@ export function ProductDetail({
           ×
         </button>
         <div className="detail-media">
-          <img src={activeSrc} alt={`${product.name} in ${color.name} with the Exact Bite mark`} />
-          {color.altImage && (
-            <div style={{ display: 'flex', gap: '8px', marginTop: '10px', justifyContent: 'center' }}>
-              <button
-                type="button"
-                onClick={() => setShowAlt(false)}
-                style={{
-                  padding: '6px 14px',
-                  fontSize: '12px',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  borderRadius: '999px',
-                  border: '1px solid #1B3B2B',
-                  background: !showAlt ? '#1B3B2B' : 'transparent',
-                  color: !showAlt ? '#F4F1EA' : '#1B3B2B',
-                  cursor: 'pointer',
-                }}
-              >
-                {color.primaryView ?? 'Back'} View
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowAlt(true)}
-                style={{
-                  padding: '6px 14px',
-                  fontSize: '12px',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  borderRadius: '999px',
-                  border: '1px solid #1B3B2B',
-                  background: showAlt ? '#1B3B2B' : 'transparent',
-                  color: showAlt ? '#F4F1EA' : '#1B3B2B',
-                  cursor: 'pointer',
-                }}
-              >
-                {color.altView ?? 'Front'} View
-              </button>
+          <div
+            className="detail-stage"
+            onTouchStart={(event) => {
+              touchX.current = event.touches[0]?.clientX ?? null
+            }}
+            onTouchEnd={(event) => {
+              if (touchX.current == null) return
+              const dx = (event.changedTouches[0]?.clientX ?? touchX.current) - touchX.current
+              touchX.current = null
+              if (Math.abs(dx) > 40) go(index + (dx < 0 ? 1 : -1))
+            }}
+          >
+            <img
+              key={current.src}
+              src={current.src}
+              alt={product.name + ' in ' + color.name + ' — ' + current.label}
+              width={1400}
+              height={1400}
+              decoding="async"
+            />
+            {gallery.length > 1 && (
+              <>
+                <button className="detail-arrow is-prev" type="button" onClick={() => go(index - 1)} aria-label="Previous image">
+                  ‹
+                </button>
+                <button className="detail-arrow is-next" type="button" onClick={() => go(index + 1)} aria-label="Next image">
+                  ›
+                </button>
+                <span className="detail-caption">
+                  {current.label} · {index + 1}/{gallery.length}
+                </span>
+              </>
+            )}
+          </div>
+          {gallery.length > 1 && (
+            <div className="detail-gallery" aria-label="Product images">
+              {gallery.map((item, i) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  className={i === index ? 'is-active' : ''}
+                  onClick={() => setIndex(i)}
+                  aria-label={item.label}
+                  aria-pressed={i === index}
+                >
+                  <img src={item.src} alt="" loading="lazy" decoding="async" width={1400} height={1400} />
+                </button>
+              ))}
             </div>
           )}
-          <div className="detail-thumbs" aria-label="Colorways">
-            {product.colors.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={item.id === color.id ? 'is-active' : ''}
-                onClick={() => setColorId(item.id)}
-                aria-label={item.name}
-              >
-                <img src={item.image} alt="" />
-              </button>
-            ))}
-          </div>
         </div>
         <div className="detail-info">
           <p className="eyebrow">Capsule 01</p>
@@ -114,13 +118,16 @@ export function ProductDetail({
                 style={{ background: item.hex }}
                 aria-label={item.name}
                 aria-pressed={item.id === color.id}
-                onClick={() => setColorId(item.id)}
+                onClick={() => {
+                  setColorId(item.id)
+                  setIndex(0)
+                }}
               />
             ))}
           </div>
 
           <p className="eyebrow detail-size-label">Size</p>
-          <div className={`size-row ${product.sizes.length === 1 ? 'is-os' : ''}`}>
+          <div className={'size-row ' + (product.sizes.length === 1 ? 'is-os' : '')}>
             {product.sizes.map((item) => (
               <button
                 key={item}
@@ -149,7 +156,7 @@ export function ProductDetail({
 
           <dl className="detail-specs">
             <div>
-              <dt>Cloth</dt>
+              <dt>Fabric</dt>
               <dd>{product.fabric}</dd>
             </div>
             <div>
@@ -161,7 +168,7 @@ export function ProductDetail({
               <dd>{product.fit}</dd>
             </div>
             <div>
-              <dt>Mark</dt>
+              <dt>Branding</dt>
               <dd>{product.branding}</dd>
             </div>
             <div>

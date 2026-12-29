@@ -5,7 +5,7 @@ export function Specs() {
     <section className="specs" id="specs">
       <div className="section-head">
         <p>Specs</p>
-        <h2>Made to be worn, not collected.</h2>
+        <h2>Fabric, fit, and care.</h2>
       </div>
       <div className="spec-table">
         {products.map((product) => (
@@ -13,7 +13,7 @@ export function Specs() {
             <h3>{product.name}</h3>
             <dl>
               <div>
-                <dt>Cloth</dt>
+                <dt>Fabric</dt>
                 <dd>{product.fabric}</dd>
               </div>
               <div>
@@ -25,7 +25,7 @@ export function Specs() {
                 <dd>{product.fit}</dd>
               </div>
               <div>
-                <dt>Mark</dt>
+                <dt>Branding</dt>
                 <dd>{product.branding}</dd>
               </div>
               <div>

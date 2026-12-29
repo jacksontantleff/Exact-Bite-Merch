@@ -11,7 +11,7 @@ export function Capsule({ onOpen }: { onOpen: (id: ProductId, colorId: string) =
       <div className="section-head capsule-head">
         <p>Capsule 01</p>
         <h2>The Collection</h2>
-        <span>Six heavyweight pieces. Boxy silhouettes, open-hem wide-leg pants, and elevated Exact Bite branding.</span>
+        <span>Heavyweight fleece, cotton, and knit. Small embroidered marks throughout.</span>
       </div>
       <div className="capsule-grid">
         {products.map((product) => (

@@ -1,9 +1,8 @@
-import { getColor, getProduct } from '../data/catalog'
 import { HeroViewer } from './HeroViewer'
 
+const FRAMES = ['front', 'right', 'back', 'left'].map((view) => '/products/gallery/hoodie-forest-rot-' + view + '.jpg')
+
 export function Hero() {
-  const hoodie = getColor(getProduct('hoodie'), 'forest')
-  const frames = ['front', 'right', 'back', 'left'].map((view) => '/products/gallery/hoodie-forest-rot-' + view + '.jpg')
   return (
     <section className="hero" id="hero">
       <div className="hero-copy">
@@ -19,7 +18,7 @@ export function Hero() {
           Shop Capsule 01
         </a>
       </div>
-      <HeroViewer frames={frames} fallback={hoodie.image} alt="Exact Bite Boxy Heavyweight Hoodie in Forest Green" />
+      <HeroViewer frames={FRAMES} fallback={FRAMES[0]} alt="Exact Bite Boxy Heavyweight Hoodie in Forest Green" />
     </section>
   )
 }

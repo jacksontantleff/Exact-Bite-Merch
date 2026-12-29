@@ -21,14 +21,25 @@ export function HeroViewer({ frames, fallback, alt }: { frames: string[]; fallba
 
   useEffect(() => {
     if (!enabled) return
+    let cancelled = false
     let done = 0
-    for (const src of frames) {
-      const img = new Image()
-      img.onload = img.onerror = () => {
-        done += 1
-        if (done === frames.length) setLoaded(true)
+    const start = () => {
+      for (const src of frames) {
+        const img = new Image()
+        img.onload = img.onerror = () => {
+          done += 1
+          if (!cancelled && done === frames.length) setLoaded(true)
+        }
+        img.src = src
       }
-      img.src = src
+    }
+    const idle = window.requestIdleCallback
+      ? window.requestIdleCallback(start, { timeout: 1800 })
+      : window.setTimeout(start, 400)
+    return () => {
+      cancelled = true
+      if (window.cancelIdleCallback && typeof idle === "number") window.cancelIdleCallback(idle)
+      else window.clearTimeout(idle as number)
     }
   }, [enabled, frames])
 

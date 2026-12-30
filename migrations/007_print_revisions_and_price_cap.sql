@@ -1,6 +1,6 @@
 -- Restore brand-only beanie cuffs and simplify the tee and crewneck inside-neck print.
-update products set branding = 'Centered EXACT BITE™ chest print, EXACT BITE™ HEALTH CLUB upper-back print, and a small PHIL 4:13 print inside the back neck' where id = 'tee';
-update products set branding = 'Small centered EXACT BITE chest embroidery, exactbite.com on the left wrist, EXACT BITE™ HEALTH CLUB upper-back print, and a small PHIL 4:13 print inside the back neck' where id = 'sweater';
+update products set branding = 'Centered EXACT BITE™ chest print, the Precision Nutrition / Eat With Intent back print, and a small PHIL 4:13 print inside the back neck' where id = 'tee';
+update products set branding = 'Small centered EXACT BITE chest embroidery, exactbite.com on the left wrist, the Precision Nutrition / Eat With Intent back print, and a small PHIL 4:13 print inside the back neck' where id = 'sweater';
 update products set branding = 'EXACT BITE satin-stitch embroidery on the front cuff' where id in ('beanie', 'pombeanie');
 
 -- Cap ongoing single-item profit at $20, using the conservative migration 006 calculation:

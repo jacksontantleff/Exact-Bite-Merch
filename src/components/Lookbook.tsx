@@ -105,7 +105,7 @@ function Still({ look, view = 'front', mobile = false }: { look: EditorialLook; 
         loading="lazy"
         decoding="async"
         draggable={false}
-        alt={look.name + ': ' + top.name + ', ' + view + ' view'}
+        alt={look.name + ': ' + top.name + ', ' + view + ' view' + (top.id === 'tee' && view === 'back' ? ', Precision Nutrition / Eat With Intent back print' : '')}
       />
     </picture>
   )

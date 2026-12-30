@@ -1810,3 +1810,47 @@ a {
 .bundle-piece span {
   color: #5a5a5a;
 }
+
+/* Keep product galleries within the panel and captions clear of the garment. */
+.detail-panel > *,
+.detail-media {
+  min-width: 0;
+}
+
+.detail-caption {
+  position: static;
+  display: block;
+  padding: 8px 16px 2px;
+  background: transparent;
+}
+
+@media (max-width: 900px) {
+  .detail-panel {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: hidden;
+  }
+}
+
+/* Product card images use the card width instead of their intrinsic 2000px height. */
+.capsule .capsule-card > div:first-child {
+  padding: 0;
+}
+
+.capsule .capsule-card .capsule-photo img {
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.detail-info .swatches {
+  margin-top: 12px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 480px) {
+  .detail-caption {
+    letter-spacing: 0.02em;
+    font-size: 10px;
+    padding-left: 12px;
+    padding-right: 8px;
+  }
+}

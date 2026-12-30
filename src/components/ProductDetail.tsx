@@ -80,12 +80,14 @@ export function ProductDetail({
                 <button className="detail-arrow is-next" type="button" onClick={() => go(index + 1)} aria-label="Next image">
                   ›
                 </button>
-                <span className="detail-caption">
-                  {current.label} · {index + 1}/{gallery.length}
-                </span>
               </>
             )}
           </div>
+          {gallery.length > 1 && (
+            <span className="detail-caption">
+              {current.label} · {index + 1}/{gallery.length}
+            </span>
+          )}
           {gallery.length > 1 && (
             <div className="detail-gallery" aria-label="Product images">
               {gallery.map((item, i) => (

@@ -44,13 +44,14 @@ function CapsuleCard({ productId, onOpen }: { productId: ProductId; onOpen: (id:
         >
           <img
             src={activeSrc}
-            srcSet={`/products/card/${activeSrc.split('/').pop()} 1200w, ${activeSrc} 2000w`}
+            srcSet={`/products/card/${activeSrc.split('/').pop()!.slice(0, -4)}.webp 1000w`}
             sizes="(max-width: 900px) 92vw, 30vw"
             alt={`${product.name} in ${color.name} with Exact Bite branding`}
             width={2000}
             height={2000}
             loading="lazy"
             decoding="async"
+            fetchPriority="low"
           />
           <span className="capsule-view">View details</span>
         </button>

@@ -24,8 +24,16 @@ export default function App() {
         <Specs />
       </main>
       <footer className="site-footer">
-        <img src="/brand/wordmark-charcoal.svg" alt="Exact Bite" />
-        <p>Capsule 01 · shop.exactbite.com · @exactbitehq</p>
+        <span className="footer-brand">
+          <img src="/brand/wordmark-charcoal.svg" alt="Exact Bite" />
+          <sup className="tm" aria-hidden="true">™</sup>
+        </span>
+        <p className="footer-meta">
+          Capsule 01 · shop.exactbite.com ·{' '}
+          <a className="footer-insta" href="https://instagram.com/exactbitehq" target="_blank" rel="noopener noreferrer">
+            @exactbitehq
+          </a>
+        </p>
         <nav className="footer-links" aria-label="Store">
           <a href="/order/lookup">Order lookup</a>
           <a href="/shipping">Shipping & Returns</a>

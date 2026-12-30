@@ -13,6 +13,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
+        <link rel="preload" as="image" href="/products/gallery/hoodie-forest-rot-front.jpg" fetchPriority="high" />
         <link rel="icon" href="/favicon.svg" />
         <title>Exact Bite · Capsule 01</title>
       </head>

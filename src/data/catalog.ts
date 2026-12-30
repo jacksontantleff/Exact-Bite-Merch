@@ -58,7 +58,7 @@ export const products: Product[] = [
   {
     id: 'hoodie',
     name: 'Boxy Heavyweight Hoodie',
-    price: 72,
+    price: 75,
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
@@ -77,7 +77,7 @@ export const products: Product[] = [
   {
     id: 'sculpted',
     name: 'Sculpted Heavyweight Hoodie',
-    price: 90,
+    price: 95,
     defaultColor: 'black',
     sizes: APPAREL_SIZES,
     colors: [
@@ -94,20 +94,20 @@ export const products: Product[] = [
   {
     id: 'tee',
     name: 'Boxy Heavyweight Tee',
-    price: 38,
+    price: 55,
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
-      { id: 'forest', name: 'Forest Green', hex: '#1B3B2B', image: '/products/tee-forest-front-studio.jpg', gallery: [{ src: '/products/tee-forest-front-studio.jpg', label: 'Front' }, { src: '/products/gallery/tee-forest-chest-detail.jpg', label: 'Chest mark detail' }, { src: '/products/tee-forest-back-studio.jpg', label: 'Back' }, { src: '/products/gallery/tee-forest-back-detail.jpg', label: 'Back print detail, @exactbitehq at the back neck' }] },
-      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/tee-black-front-studio.jpg', gallery: [{ src: '/products/tee-black-front-studio.jpg', label: 'Front' }, { src: '/products/gallery/tee-black-chest-detail.jpg', label: 'Chest mark detail' }, { src: '/products/tee-black-back-studio.jpg', label: 'Back' }, { src: '/products/gallery/tee-black-back-detail.jpg', label: 'Back print detail, @exactbitehq at the back neck' }] },
-      { id: 'cream', name: 'Natural', hex: '#EFECE4', image: '/products/tee-cream-front-studio.jpg', gallery: [{ src: '/products/tee-cream-front-studio.jpg', label: 'Front' }, { src: '/products/gallery/tee-cream-chest-detail.jpg', label: 'Chest mark detail' }, { src: '/products/tee-cream-back-studio.jpg', label: 'Back' }, { src: '/products/gallery/tee-cream-back-detail.jpg', label: 'Back print detail, @exactbitehq at the back neck' }] },
+      { id: 'forest', name: 'Forest Green', hex: '#1B3B2B', image: '/products/gallery/tee-forest-front.jpg', gallery: [{ src: '/products/gallery/tee-forest-front.jpg', label: 'Front' }, { src: '/products/gallery/tee-forest-chest-detail.jpg', label: 'Chest print detail' }, { src: '/products/gallery/tee-forest-back.jpg', label: 'Back, club print' }, { src: '/products/gallery/tee-forest-back-detail.jpg', label: 'Back print detail' }, { src: '/products/gallery/tee-forest-inside-detail.jpg', label: 'Inside back neck print' }] },
+      { id: 'black', name: 'Black', hex: '#1D1E20', image: '/products/gallery/tee-black-front.jpg', gallery: [{ src: '/products/gallery/tee-black-front.jpg', label: 'Front' }, { src: '/products/gallery/tee-black-chest-detail.jpg', label: 'Chest print detail' }, { src: '/products/gallery/tee-black-back.jpg', label: 'Back, club print' }, { src: '/products/gallery/tee-black-back-detail.jpg', label: 'Back print detail' }, { src: '/products/gallery/tee-black-inside-detail.jpg', label: 'Inside back neck print' }] },
+      { id: 'cream', name: 'Natural', hex: '#EFECE4', image: '/products/gallery/tee-cream-front.jpg', gallery: [{ src: '/products/gallery/tee-cream-front.jpg', label: 'Front' }, { src: '/products/gallery/tee-cream-chest-detail.jpg', label: 'Chest print detail' }, { src: '/products/gallery/tee-cream-back.jpg', label: 'Back, club print' }, { src: '/products/gallery/tee-cream-back-detail.jpg', label: 'Back print detail' }, { src: '/products/gallery/tee-cream-inside-detail.jpg', label: 'Inside back neck print' }] },
     ],
     badges: ['Boxy Fit', 'Drop Shoulder', 'Front + Back Print'],
     fabric: '100% Airlume combed ring-spun heavyweight cotton (Bella+Canvas 3010)',
     gsm: '6.0 oz · Heavyweight Cotton',
     fit: 'Relaxed boxy cut with dropped shoulders and a thick ribbed collar',
     care: 'Wash cold, inside out. Hang dry.',
-    branding: 'Small EXACT BITE left-chest mark, EXACT BITE back print, tiny @exactbitehq below the back neck',
+    branding: 'Centered EXACT BITE™ chest print, EXACT BITE™ HEALTH CLUB upper-back print, and a small 1 Corinthians 10:31 print inside the back neck',
   },
   {
     id: 'pants',
@@ -116,9 +116,9 @@ export const products: Product[] = [
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
-      { id: 'forest', name: 'Forest Green', hex: '#1D3326', image: '/products/widepants-forest-studio.jpg', gallery: [{ src: '/products/widepants-forest-studio.jpg', label: 'Front' }, { src: '/products/gallery/pants-forest-thigh-detail.jpg', label: 'Thigh mark detail' }] },
-      { id: 'black', name: 'Washed Black', hex: '#191A1C', image: '/products/widepants-black-studio.jpg', gallery: [{ src: '/products/widepants-black-studio.jpg', label: 'Front' }, { src: '/products/gallery/pants-black-thigh-detail.jpg', label: 'Thigh mark detail' }] },
-      { id: 'grey', name: 'Carbon Grey', hex: '#5C605E', image: '/products/widepants-grey-studio.jpg', gallery: [{ src: '/products/widepants-grey-studio.jpg', label: 'Front' }, { src: '/products/gallery/pants-grey-thigh-detail.jpg', label: 'Thigh mark detail' }] },
+      { id: 'forest', name: 'Forest Green', hex: '#1D3326', image: '/products/gallery/pants-forest-front.jpg', gallery: [{ src: '/products/gallery/pants-forest-front.jpg', label: 'Front' }, { src: '/products/gallery/pants-forest-thigh-detail.jpg', label: 'Thigh mark detail' }, { src: '/products/gallery/pants-forest-back.jpg', label: 'Back' }] },
+      { id: 'black', name: 'Washed Black', hex: '#191A1C', image: '/products/gallery/pants-black-front.jpg', gallery: [{ src: '/products/gallery/pants-black-front.jpg', label: 'Front' }, { src: '/products/gallery/pants-black-thigh-detail.jpg', label: 'Thigh mark detail' }, { src: '/products/gallery/pants-black-back.jpg', label: 'Back' }] },
+      { id: 'grey', name: 'Carbon Grey', hex: '#5C605E', image: '/products/gallery/pants-grey-front.jpg', gallery: [{ src: '/products/gallery/pants-grey-front.jpg', label: 'Front' }, { src: '/products/gallery/pants-grey-thigh-detail.jpg', label: 'Thigh mark detail' }, { src: '/products/gallery/pants-grey-back.jpg', label: 'Back' }] },
     ],
     badges: ['Open Hem', 'Wide Leg', '300 GSM Stretch'],
     fabric: '95% combed cotton, 5% elastane heavyweight stretch jersey',
@@ -134,20 +134,20 @@ export const products: Product[] = [
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
-      { id: 'forest', name: 'Forest Green', hex: '#1A3F32', image: '/products/gallery/sweater-forest-front.jpg', gallery: [{ src: '/products/gallery/sweater-forest-front.jpg', label: 'Front' }, { src: '/products/gallery/sweater-forest-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/sweater-forest-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/sweater-forest-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/sweater-forest-back.jpg', label: 'Back' }] },
-      { id: 'cream', name: 'Bone', hex: '#EAE4D7', image: '/products/gallery/sweater-cream-front.jpg', gallery: [{ src: '/products/gallery/sweater-cream-front.jpg', label: 'Front' }, { src: '/products/gallery/sweater-cream-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/sweater-cream-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/sweater-cream-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/sweater-cream-back.jpg', label: 'Back' }] },
+      { id: 'forest', name: 'Forest Green', hex: '#1A3F32', image: '/products/gallery/sweater-forest-front.jpg', gallery: [{ src: '/products/gallery/sweater-forest-front.jpg', label: 'Front' }, { src: '/products/gallery/sweater-forest-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/sweater-forest-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/sweater-forest-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/sweater-forest-back.jpg', label: 'Back, club print' }, { src: '/products/gallery/sweater-forest-back-detail.jpg', label: 'Back print detail' }, { src: '/products/gallery/sweater-forest-inside-detail.jpg', label: 'Inside back neck print' }] },
+      { id: 'cream', name: 'Bone', hex: '#EAE4D7', image: '/products/gallery/sweater-cream-front.jpg', gallery: [{ src: '/products/gallery/sweater-cream-front.jpg', label: 'Front' }, { src: '/products/gallery/sweater-cream-chest-detail.jpg', label: 'Chest embroidery detail' }, { src: '/products/gallery/sweater-cream-side.jpg', label: 'Left side, wrist embroidery' }, { src: '/products/gallery/sweater-cream-wrist-detail.jpg', label: 'Wrist embroidery detail' }, { src: '/products/gallery/sweater-cream-back.jpg', label: 'Back, club print' }, { src: '/products/gallery/sweater-cream-back-detail.jpg', label: 'Back print detail' }, { src: '/products/gallery/sweater-cream-inside-detail.jpg', label: 'Inside back neck print' }] },
     ],
     badges: ['Embroidered', '8.5 oz Fleece'],
     fabric: 'Tightly knit 3-end fleece with 100% cotton face (Cotton Heritage M2480)',
     gsm: '8.5 oz · 288 GSM',
     fit: 'Structured relaxed crewneck with double-needle ribbed cuffs and hem',
     care: 'Wash cold, inside out. Tumble dry low or hang dry.',
-    branding: 'Small centered EXACT BITE chest embroidery, exactbite.com on the left wrist',
+    branding: 'Small centered EXACT BITE chest embroidery, exactbite.com on the left wrist, EXACT BITE™ HEALTH CLUB upper-back print, and a small 1 Corinthians 10:31 print inside the back neck',
   },
   {
     id: 'beanie',
     name: 'Cuffed Beanie',
-    price: 26,
+    price: 28,
     defaultColor: 'spruce',
     sizes: ['OS'],
     colors: [
@@ -160,7 +160,7 @@ export const products: Product[] = [
     gsm: '12 in knit, classic cuffed fit',
     fit: 'Classic cuffed beanie with a relaxed, easy fit',
     care: 'Hand wash cold. Reshape and dry flat.',
-    branding: 'EXACT BITE satin-stitch embroidery on the front cuff',
+    branding: 'EXACT BITE™ HEALTH CLUB satin-stitch embroidery on the front cuff',
   },
   {
     id: 'pombeanie',
@@ -177,7 +177,7 @@ export const products: Product[] = [
     gsm: 'Heavyweight 100% acrylic knit',
     fit: 'Classic folded cuff with plush tonal pom-pom crown',
     care: 'Hand wash cold. Reshape and dry flat.',
-    branding: 'Direct front-cuff EXACT BITE satin-stitch embroidery',
+    branding: 'EXACT BITE™ HEALTH CLUB satin-stitch embroidery on the front cuff',
   },
 ]
 

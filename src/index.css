@@ -1757,3 +1757,56 @@ a {
 .hero-viewer.is-interactive img:first-child.is-active {
   opacity: 1;
 }
+
+/* Audit polish: tap targets, caption contrast, reduced motion, 404 */
+.mobile-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer-links a,
+.footer-insta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+}
+
+.detail-caption {
+  padding: 5px 8px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2c2c2c;
+}
+
+.not-found-card .not-found-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .capsule-photo:hover img,
+  .lookbook.is-open .look-stage,
+  .lookbook.is-open .lookbook-copy,
+  .lookbook.is-open .look-switcher {
+    transform: none;
+  }
+}
+
+.bundle-price s,
+.bundle-piece span {
+  color: #5a5a5a;
+}

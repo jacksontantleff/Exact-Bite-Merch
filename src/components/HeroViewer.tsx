@@ -87,14 +87,14 @@ export function HeroViewer({ frames, fallback, alt }: { frames: string[]; fallba
               alt={i === frame ? alt + ', ' + LABELS[i].toLowerCase() + ' view' : ''}
               aria-hidden={i !== frame}
               className={i === frame ? 'is-active' : ''}
-              width={1400}
-              height={1400}
+              width={2000}
+              height={2000}
               draggable={false}
               decoding="async"
             />
           ))
         : (
-          <img src={fallback} alt={alt} width={1400} height={1400} draggable={false} />
+          <img src={fallback} alt={alt} width={2000} height={2000} draggable={false} />
         )}
       {enabled && loaded && <span className="hero-viewer-hint">Drag to rotate</span>}
     </div>

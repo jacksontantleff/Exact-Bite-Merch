@@ -12,7 +12,7 @@ export function Header() {
   return (
     <header className="site-header">
       <a className="wordmark" href="/" aria-label="Exact Bite home">
-        <img src="/brand/wordmark-charcoal.svg" alt="Exact Bite" />
+        <img src="/brand/wordmark-charcoal.svg" alt="Exact Bite" width="346" height="47" />
         <sup className="tm" aria-hidden="true">™</sup>
       </a>
       <nav className="site-nav" aria-label="Primary">

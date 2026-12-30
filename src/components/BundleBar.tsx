@@ -38,7 +38,16 @@ export function BundleBar() {
           const color = getColor(product, piece.colorId)
           return (
             <div className="bundle-piece" key={piece.productId}>
-              <img src={color.image} alt={`${product.name} in ${color.name}`} />
+              <img
+                src={color.image}
+                srcSet={`/products/card/${color.image.split('/').pop()} 1200w, ${color.image} 2000w`}
+                sizes="(max-width: 900px) 30vw, 160px"
+                alt={`${product.name} in ${color.name}`}
+                width={2000}
+                height={2000}
+                loading="lazy"
+                decoding="async"
+              />
               <strong>{product.name}</strong>
               <span>{color.name}</span>
               <div className={`size-row ${product.sizes.length === 1 ? 'is-os' : ''}`}>

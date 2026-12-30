@@ -68,8 +68,8 @@ export function ProductDetail({
               key={current.src}
               src={current.src}
               alt={product.name + ' in ' + color.name + ' — ' + current.label}
-              width={1400}
-              height={1400}
+              width={2000}
+              height={2000}
               decoding="async"
             />
             {gallery.length > 1 && (
@@ -97,7 +97,7 @@ export function ProductDetail({
                   aria-label={item.label}
                   aria-pressed={i === index}
                 >
-                  <img src={item.src} alt="" loading="lazy" decoding="async" width={1400} height={1400} />
+                  <img src={item.src} alt="" loading="lazy" decoding="async" width={2000} height={2000} />
                 </button>
               ))}
             </div>

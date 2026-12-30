@@ -12,7 +12,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
       <main className="page-main">{children}</main>
       <footer className="site-footer">
         <span className="footer-brand">
-          <img src="/brand/wordmark-charcoal.svg" alt="Exact Bite" />
+          <img src="/brand/wordmark-charcoal.svg" alt="Exact Bite" width="346" height="47" />
           <sup className="tm" aria-hidden="true">™</sup>
         </span>
         <a className="footer-insta" href="https://instagram.com/exactbitehq" target="_blank" rel="noopener noreferrer">

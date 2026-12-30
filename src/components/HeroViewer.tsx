@@ -102,7 +102,10 @@ export function HeroViewer({ frames, fallback, alt }: { frames: string[]; fallba
             />
           ))
         : (
-          <img src={fallback} srcSet={heroSet(fallback)} sizes={heroSizes} fetchPriority="high" alt={alt} width={2000} height={2000} draggable={false} />
+          <picture>
+            <source media="(max-width: 900px)" srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />
+            <img src={fallback} srcSet={heroSet(fallback)} sizes={heroSizes} fetchPriority="high" alt={alt} width={2000} height={2000} draggable={false} />
+          </picture>
         )}
       {enabled && loaded && <span className="hero-viewer-hint">Drag to rotate</span>}
     </div>

@@ -22,6 +22,13 @@ export function Header() {
           </a>
         ))}
       </nav>
+      <nav className="mobile-nav" aria-label="Mobile">
+        {links.map((link) => (
+          <a key={link.href} href={link.href}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
       <button className="bag-button" type="button" onClick={openBag} aria-label={`Shopping bag, ${count} items`}>
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
           <path
@@ -34,13 +41,6 @@ export function Header() {
         </svg>
         <span>{count}</span>
       </button>
-      <nav className="mobile-nav" aria-label="Mobile">
-        {links.map((link) => (
-          <a key={link.href} href={link.href}>
-            {link.label}
-          </a>
-        ))}
-      </nav>
     </header>
   )
 }

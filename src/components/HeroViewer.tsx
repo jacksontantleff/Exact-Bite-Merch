@@ -4,6 +4,10 @@ import { useEffect, useRef, useState } from 'react'
 
 const LABELS = ['Front', 'Right', 'Back', 'Left']
 
+const heroSet = (src: string) =>
+  [800, 1200, 1600].map((w) => src.replace('-1200.webp', '-' + w + '.webp') + ' ' + w + 'w').join(', ')
+const heroSizes = '(max-width: 900px) 100vw, 50vw'
+
 export function HeroViewer({ frames, fallback, alt }: { frames: string[]; fallback: string; alt: string }) {
   const [enabled, setEnabled] = useState(false)
   const [frame, setFrame] = useState(0)
@@ -30,7 +34,9 @@ export function HeroViewer({ frames, fallback, alt }: { frames: string[]; fallba
           done += 1
           if (!cancelled && done === frames.length) setLoaded(true)
         }
-        img.src = src
+        img.sizes = heroSizes
+          img.srcset = heroSet(src)
+            img.src = src
       }
     }
     const idle = window.requestIdleCallback
@@ -84,6 +90,8 @@ export function HeroViewer({ frames, fallback, alt }: { frames: string[]; fallba
             <img
               key={src}
               src={src}
+              srcSet={heroSet(src)}
+              sizes={heroSizes}
               alt={i === frame ? alt + ', ' + LABELS[i].toLowerCase() + ' view' : ''}
               aria-hidden={i !== frame}
               className={i === frame ? 'is-active' : ''}
@@ -94,7 +102,7 @@ export function HeroViewer({ frames, fallback, alt }: { frames: string[]; fallba
             />
           ))
         : (
-          <img src={fallback} alt={alt} width={2000} height={2000} draggable={false} />
+          <img src={fallback} srcSet={heroSet(fallback)} sizes={heroSizes} fetchPriority="high" alt={alt} width={2000} height={2000} draggable={false} />
         )}
       {enabled && loaded && <span className="hero-viewer-hint">Drag to rotate</span>}
     </div>

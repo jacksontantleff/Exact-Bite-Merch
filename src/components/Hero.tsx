@@ -1,6 +1,6 @@
 import { HeroViewer } from './HeroViewer'
 
-const FRAMES = ['front', 'right', 'back', 'left'].map((view) => '/products/gallery/hoodie-forest-rot-' + view + '.jpg')
+const FRAMES = ['front', 'right', 'back', 'left'].map((view) => '/products/hero/hoodie-forest-rot-' + view + '-1200.webp')
 
 export function Hero() {
   return (

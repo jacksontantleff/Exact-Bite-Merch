@@ -58,7 +58,7 @@ export const products: Product[] = [
   {
     id: 'hoodie',
     name: 'Boxy Heavyweight Hoodie',
-    price: 75,
+    price: 73,
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
@@ -77,7 +77,7 @@ export const products: Product[] = [
   {
     id: 'sculpted',
     name: 'Sculpted Heavyweight Hoodie',
-    price: 95,
+    price: 90,
     defaultColor: 'black',
     sizes: APPAREL_SIZES,
     colors: [
@@ -94,7 +94,7 @@ export const products: Product[] = [
   {
     id: 'tee',
     name: 'Boxy Heavyweight Tee',
-    price: 55,
+    price: 51,
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
@@ -107,7 +107,7 @@ export const products: Product[] = [
     gsm: '6.0 oz · Heavyweight Cotton',
     fit: 'Relaxed boxy cut with dropped shoulders and a thick ribbed collar',
     care: 'Wash cold, inside out. Hang dry.',
-    branding: 'Centered EXACT BITE™ chest print, EXACT BITE™ HEALTH CLUB upper-back print, and a small 1 Corinthians 10:31 print inside the back neck',
+    branding: 'Centered EXACT BITE™ chest print, EXACT BITE™ HEALTH CLUB upper-back print, and a small PHIL 4:13 print inside the back neck',
   },
   {
     id: 'pants',
@@ -130,7 +130,7 @@ export const products: Product[] = [
   {
     id: 'sweater',
     name: 'Heavyweight Embroidered Crewneck',
-    price: 68,
+    price: 67,
     defaultColor: 'forest',
     sizes: APPAREL_SIZES,
     colors: [
@@ -142,7 +142,7 @@ export const products: Product[] = [
     gsm: '8.5 oz · 288 GSM',
     fit: 'Structured relaxed crewneck with double-needle ribbed cuffs and hem',
     care: 'Wash cold, inside out. Tumble dry low or hang dry.',
-    branding: 'Small centered EXACT BITE chest embroidery, exactbite.com on the left wrist, EXACT BITE™ HEALTH CLUB upper-back print, and a small 1 Corinthians 10:31 print inside the back neck',
+    branding: 'Small centered EXACT BITE chest embroidery, exactbite.com on the left wrist, EXACT BITE™ HEALTH CLUB upper-back print, and a small PHIL 4:13 print inside the back neck',
   },
   {
     id: 'beanie',
@@ -160,7 +160,7 @@ export const products: Product[] = [
     gsm: '12 in knit, classic cuffed fit',
     fit: 'Classic cuffed beanie with a relaxed, easy fit',
     care: 'Hand wash cold. Reshape and dry flat.',
-    branding: 'EXACT BITE™ HEALTH CLUB satin-stitch embroidery on the front cuff',
+    branding: 'EXACT BITE satin-stitch embroidery on the front cuff',
   },
   {
     id: 'pombeanie',
@@ -177,7 +177,7 @@ export const products: Product[] = [
     gsm: 'Heavyweight 100% acrylic knit',
     fit: 'Classic folded cuff with plush tonal pom-pom crown',
     care: 'Hand wash cold. Reshape and dry flat.',
-    branding: 'EXACT BITE™ HEALTH CLUB satin-stitch embroidery on the front cuff',
+    branding: 'EXACT BITE satin-stitch embroidery on the front cuff',
   },
 ]
 

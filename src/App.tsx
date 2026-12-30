@@ -6,6 +6,7 @@ import { BundleBar } from './components/BundleBar'
 import { Capsule } from './components/Capsule'
 import { Checkout } from './components/Checkout'
 import { Header } from './components/Header'
+import { Lookbook } from './components/Lookbook'
 import { Hero } from './components/Hero'
 import { ProductDetail } from './components/ProductDetail'
 import { Specs } from './components/Specs'
@@ -20,6 +21,7 @@ export default function App() {
       <main>
         <Hero />
         <Capsule onOpen={(productId, colorId) => setDetail({ productId, colorId })} />
+        <Lookbook onOpen={(productId, colorId) => setDetail({ productId, colorId })} />
         <BundleBar />
         <Specs />
       </main>
